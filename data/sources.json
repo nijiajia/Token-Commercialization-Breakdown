@@ -1,0 +1,101 @@
+{
+  "as_of": "2026-12-25",
+  "sources": [
+    {
+      "name": "DeepSeek 官方定价",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+    },
+    {
+      "name": "阿里云百炼模型定价",
+      "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+    },
+    {
+      "name": "火山方舟模型定价",
+      "url": "https://console.volcengine.com/ark/region:cn-beijing/docs/model-pricing"
+    },
+    {
+      "name": "智谱 BigModel 定价",
+      "url": "https://docs.bigmodel.cn/cn/guide/start/pricing"
+    },
+    {
+      "name": "Kimi 开放平台定价",
+      "url": "https://platform.moonshot.cn/docs/pricing"
+    },
+    {
+      "name": "MiniMax 开放平台定价",
+      "url": "https://platform.minimax.cn/docs/pricing/overview"
+    },
+    {
+      "name": "百度千帆模型定价",
+      "url": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya"
+    },
+    {
+      "name": "腾讯 TokenHub 定价",
+      "url": "https://cloud.tencent.com/document/product/1823/130055"
+    },
+    {
+      "name": "阶跃星辰定价",
+      "url": "https://platform.stepfun.com/docs/zh/pricing/details"
+    },
+    {
+      "name": "OpenAI API Pricing",
+      "url": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "name": "Claude Platform Pricing",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "name": "Gemini API Pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "name": "xAI Pricing",
+      "url": "https://docs.x.ai/developers/pricing"
+    },
+    {
+      "name": "Mistral Pricing",
+      "url": "https://mistral.ai/pricing/api"
+    },
+    {
+      "name": "OpenRouter Pricing",
+      "url": "https://openrouter.ai/pricing"
+    },
+    {
+      "name": "Azure OpenAI Pricing",
+      "url": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/"
+    },
+    {
+      "name": "AWS Bedrock Pricing",
+      "url": "https://aws.amazon.com/bedrock/pricing/"
+    },
+    {
+      "name": "经济参考报 · 智谱 2026H1",
+      "url": "https://www.jjckb.cn/20260901/511a6bc8f7f84993ae650efdee76830f/c.html"
+    },
+    {
+      "name": "澎湃 · 信通院词元监测报告",
+      "url": "https://thepaper.cn/newsDetail_forward_34324062"
+    },
+    {
+      "name": "数位时代 · Anthropic S-1 拆解",
+      "url": "https://www.bnext.com.tw/article/92798/anthropic-s1-revenue-net-loss"
+    },
+    {
+      "name": "国海证券 · Token 经济账",
+      "url": "http://fxbaogao.com/detail/5706374"
+    },
+    {
+      "name": "证券时报 · 智谱融资与 ARR",
+      "url": "https://egs.stcn.com/news/detail/2340987.html"
+    },
+    {
+      "name": "百度 2026Q3 业绩公告",
+      "url": "https://ir.baidu.com/static-files/18cb73c4-a15b-4072-ba05-c2e3f49e68ac"
+    },
+    {
+      "name": "商汤 2026 中期业绩公告",
+      "url": "https://www.cnfin.com/announ/detail/index.html?dannoun=hkdetail&id=841078072776"
+    }
+  ]
+}

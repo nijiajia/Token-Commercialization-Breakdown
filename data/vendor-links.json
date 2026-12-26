@@ -1,0 +1,21 @@
+{
+  "DeepSeek": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "阿里云百炼": "https://help.aliyun.com/zh/model-studio/model-pricing",
+  "火山方舟": "https://console.volcengine.com/ark/region:cn-beijing/docs/model-pricing",
+  "智谱 BigModel": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+  "月之暗面 Kimi": "https://platform.moonshot.cn/docs/pricing",
+  "MiniMax": "https://platform.minimax.cn/docs/pricing/overview",
+  "百度千帆": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+  "腾讯混元": "https://cloud.tencent.com/document/product/1823/130055",
+  "阶跃星辰": "https://platform.stepfun.com/docs/zh/pricing/details",
+  "商汤": "https://www.sensenova.cn/flash-6-9",
+  "讯飞星火": "https://xinghuo.xfyun.cn/sparkapi",
+  "百川": "https://platform.baichuan-ai.com/prices",
+  "OpenAI": "https://developers.openai.com/api/docs/pricing",
+  "Anthropic": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "Google": "https://ai.google.dev/gemini-api/docs/pricing",
+  "xAI": "https://docs.x.ai/developers/pricing",
+  "Mistral": "https://mistral.ai/pricing/api",
+  "DeepSeek 海外": "https://api-docs.deepseek.com/quick_start/pricing",
+  "Meta Model API": "https://modelpricewatch.com/providers/meta/"
+}

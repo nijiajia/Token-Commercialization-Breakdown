@@ -1,0 +1,178 @@
+{
+  "title": "国内模型工厂公开刊例价",
+  "as_of": "2026-12-25",
+  "unit": "CNY / MTok（人民币每百万 token）",
+  "rows": [
+    {
+      "vendor": "DeepSeek",
+      "model": "deepseek-flash (V4.1-Flash-1214)",
+      "input": 2,
+      "output": 8,
+      "cache_hit": "高峰 0.04 / 空闲 0.02",
+      "context_and_notes": "1M；空闲=高峰 5 折；高峰工作日 9–12、14–18",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "DeepSeek",
+      "model": "deepseek-v4-pro",
+      "input": 9,
+      "output": 27,
+      "cache_hit": "高峰 0.30 / 空闲 0.15",
+      "context_and_notes": "1M；命中 3.33%；空闲=高峰 5 折",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "阿里云百炼",
+      "model": "qwen4-max",
+      "input": 10,
+      "output": 30,
+      "cache_hit": "显式 10% / 隐式 20%",
+      "context_and_notes": "0–1M；显式创建 125%；思维链计入输出",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "阿里云百炼",
+      "model": "qwen-plus",
+      "input": 0.8,
+      "output": 2,
+      "cache_hit": "分档",
+      "context_and_notes": "128K 内 0.8/2；256K–1M 涨至 4.8 元输入；最高 6×",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "阿里云百炼",
+      "model": "qwen-flash",
+      "input": 0.18,
+      "output": 1.8,
+      "cache_hit": "分档",
+      "context_and_notes": "128K 分档；夜间 22–08 部分 4 折",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "火山方舟",
+      "model": "Doubao-Seed-2.1-pro",
+      "input": 6,
+      "output": 30,
+      "cache_hit": "1.20（约 20%）",
+      "context_and_notes": "1.02M；在线低延迟约 2×；显式缓存存储 0.017 元/MTok/h",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "火山方舟",
+      "model": "Doubao-Seed-2.1-lite",
+      "input": 0.8,
+      "output": 2.7,
+      "cache_hit": "0.16（20%）",
+      "context_and_notes": "音频输入另计；32K/128K/256K 分档",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "智谱 BigModel",
+      "model": "GLM-5.4 / 5.3 / 5.2",
+      "input": 8,
+      "output": 28,
+      "cache_hit": "2（25%）",
+      "context_and_notes": "1M；缓存存储限时免费",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "智谱 BigModel",
+      "model": "GLM-5.3-Flash",
+      "input": 0.8,
+      "output": 2.8,
+      "cache_hit": "0.23",
+      "context_and_notes": "限时 5 折：0.4 / 1.4 / 0.115",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "月之暗面 Kimi",
+      "model": "kimi-k3.1-pro",
+      "input": 13,
+      "output": 68,
+      "cache_hit": "1.30（10%）",
+      "context_and_notes": "1M；缓存写入 5min 13 / 1h 26；Batch 6 折",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "月之暗面 Kimi",
+      "model": "kimi-k3",
+      "input": 20,
+      "output": 100,
+      "cache_hit": "2.00（10%）",
+      "context_and_notes": "1M；写入 5min 20 / 1h 40；输出曾涨超 3 倍",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "MiniMax",
+      "model": "MiniMax-M4",
+      "input": 5,
+      "output": 20,
+      "cache_hit": "0.30（6%）",
+      "context_and_notes": "优先服务 1.5×；MiniMax-M3.1-Flash 1/4 元",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "百度千帆",
+      "model": "ERNIE-5.5-Flash-Preview",
+      "input": 2,
+      "output": 8,
+      "cache_hit": "高峰 0.20 / 空闲 0.10",
+      "context_and_notes": "高峰 8:00–22:00；活动价 1/4；空闲=高峰 5 折",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "腾讯混元",
+      "model": "Hy4.1 flash",
+      "input": 0.5,
+      "output": 2,
+      "cache_hit": "0.02",
+      "context_and_notes": "限时价；Hy4 为 6/18 元（限时 3/9，命中 0.3）",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "阶跃星辰",
+      "model": "step-5 / step-3.5-flash",
+      "input": 7,
+      "output": 20,
+      "cache_hit": "0.70（10%）",
+      "context_and_notes": "1M；Step 5 Preview 命中价由 0.35 涨至 0.70",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "商汤",
+      "model": "SenseNova 6.9 Flash",
+      "input": 1,
+      "output": 4,
+      "cache_hit": "0.1",
+      "context_and_notes": "2026-12-14 发布",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "讯飞星火",
+      "model": "Spark-X2.6",
+      "input": 1.5,
+      "output": 6,
+      "cache_hit": "0.08",
+      "context_and_notes": "限时 6 折 0.9/3.6；预存卡折上折可至 4.2 折",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "百川",
+      "model": "Baichuan-M3-Plus",
+      "input": 5,
+      "output": 9,
+      "cache_hit": "未支持",
+      "context_and_notes": "搜索增强另计 0.03 元/次",
+      "source_type": "官方"
+    },
+    {
+      "vendor": "小米",
+      "model": "MiMo-V2.5-Pro",
+      "input": 3,
+      "output": 6,
+      "cache_hit": "0.025",
+      "context_and_notes": "2026-05 缓存命中价降 98%–99%",
+      "source_type": "媒体"
+    }
+  ]
+}

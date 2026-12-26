@@ -1,0 +1,26 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / Frontend (if tooling is added later)
+node_modules/
+dist/
+build/
+*.log
+
+# Local / temporary
+.env
+.env.local
+*.tmp
+*.bak

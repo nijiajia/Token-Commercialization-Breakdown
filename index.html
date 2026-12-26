@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="按四层框架还原 B 端 AI Token 真实总支出，横向对比国内外 25+ 模型工厂公开计费口径，拆解缓存 TTL、存储费、商业模式与毛利空间，并提供交互式成本测算器。" />
+<meta name="theme-color" content="#101c3a" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="AI Token 价格拆解与商业模式 / 毛利空间报告" />
+<meta property="og:description" content="AI Token 经济研究：四层支出框架、25+ 模型工厂计价口径、缓存生命周期与交互式 B 端成本测算器。" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<title>AI Token 价格拆解与商业模式报告 · 2026-12-25</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="logo"><span class="dot"></span>Token 经济研究</div>
+    <nav class="nav" id="nav">
+      <a href="#framework">四层支出框架</a>
+      <a href="#pricing">标准用量费</a>
+      <a href="#semi">半标准费</a>
+      <a href="#cachelife">缓存生命周期 · 存储费</a>
+      <a href="#platform">平台费 · 非标</a>
+      <a href="#calc">成本测算器</a>
+      <a href="#business">商业模式 · 毛利</a>
+      <a href="#logic">业务逻辑 · 推广</a>
+      <a href="#risks">口径 · 风险</a>
+    </nav>
+    <div class="date-pill">数据基准 2026-12-25</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="eyebrow"><span></span>AI TOKEN ECONOMICS · RESEARCH REPORT</div>
+    <h1>AI Token 价格拆解与商业模式 / 毛利空间报告</h1>
+    <p class="lead">按「标准用量费 → 半标准费 → 平台费 → 非标商务项」四层还原 B 端真实总支出，横向对比国内外 25+ 模型工厂公开计费口径，并拆解国内厂商的盈利模式、毛利空间与市场推广打法。</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="framework">
+  <div class="sec-head"><div><div class="sec-num">Part 1 · Cost Structure</div><h2>B 端实际总支出：四层框架</h2><p class="sec-desc">按你给定的支出结构逐层还原公开计费口径，并标注「规则透明 / 口径需确认 / 一客一议」三个层级。</p></div></div>
+  <div class="formula">B端总支出 = <em>标准用量费</em> + <em>半标准费</em> + <em>平台费</em> + <em>非标商务项</em>　｜　标准费覆盖推理可变成本，后三层分别调节负载、回收固定成本、分摊前置交付</div>
+  <div style="height:14px"></div>
+  <div class="framework">
+    <div class="fw"><div class="fw-h"><span class="fw-i">1</span><span class="fw-t">标准用量费</span><span class="badge blue" style="margin-left:auto">透明</span></div><div class="fw-b"><ul><li>输入 token × 输入单价</li><li>输出 token × 输出单价（通常 2.5–5× 输入）</li><li>缓存命中 token × 命中单价（0.02×–0.25×）</li></ul></div><div class="fw-foot">口径清晰，可精确预估；注意 tokenizer 差异</div></div>
+    <div class="fw"><div class="fw-h"><span class="fw-i">2</span><span class="fw-t">半标准费</span><span class="badge teal" style="margin-left:auto">需确认口径</span></div><div class="fw-b"><ul><li>缓存写入费（显式 100%–250% 输入价）</li><li>缓存存储费（仅火山显式 / Google 显式按时长收）</li><li>上下文阶梯溢价（多为「整单跳档」）</li><li>Batch / 错峰折扣、Priority 加价、合规溢价</li></ul></div><div class="fw-foot">最易踩坑：优惠互斥、阈值悬崖、时段定义</div></div>
+    <div class="fw"><div class="fw-h"><span class="fw-i">3</span><span class="fw-t">平台费</span><span class="badge amber" style="margin-left:auto">回收固定成本</span></div><div class="fw-b"><ul><li>预留吞吐 TPM / 模型单元 / GSU·PTU</li><li>私有化部署、专属实例（不调用也计费）</li><li>SLA 保障（多隐含在部署形态，不单列加价）</li><li>Coding / Agent 订阅套餐、网关充值手续费</li></ul></div><div class="fw-foot">国内原厂无独立接入费/网关月费；聚合平台 5.5%–8%</div></div>
+    <div class="fw"><div class="fw-h"><span class="fw-i">4</span><span class="fw-t">非标商务项</span><span class="badge red" style="margin-left:auto">一客一议</span></div><div class="fw-b"><ul><li>账期 / 年框 / 保底量 / 阶梯返点</li><li>合规、数据隔离、审计、信创适配</li><li>优化分成（Token 分成 + FDE 驻场）</li><li>模型路由 / 混搭策略费</li></ul></div><div class="fw-foot">国内外头部几乎全部无公开价目，需合同谈判</div></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="sec-head"><div><div class="sec-num">Part 1.1 · Standard Usage</div><h2>标准用量费：模型工厂价格对比</h2><p class="sec-desc">点击表头「输出」可按输出价排序；搜索框可按厂商或模型名即时筛选。条形长度表示该表内输出价的相对量级。</p></div></div>
+  <div class="card">
+    <div class="controls">
+      <div class="tabs" id="priceTabs"><button class="active" data-tab="cn">国内模型（元/MTok）</button><button data-tab="global">海外模型（USD/MTok）</button></div>
+      <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="priceSearch" placeholder="搜索厂商 / 模型 / 备注…" /></div>
+      <span class="hint" id="priceCount"></span>
+    </div>
+    <div class="table-wrap"><table id="priceTable"><thead><tr>
+      <th>厂商</th><th>模型</th><th class="r">输入（未命中）</th><th class="r sortable" id="sortOutput">输出 ↕</th><th class="r">缓存命中</th><th>上下文 / 关键口径</th><th>来源</th>
+    </tr></thead><tbody id="priceBody"></tbody></table></div>
+    <div class="note">输出价通常为输入价的 <strong>2.5–5 倍</strong>：Prefill 并行计算（GPU 利用率 70%–90%），Decode 逐 token 串行读取 KV Cache（利用率 10%–30%，约 90% 耗时在 Decode）。Anthropic 官方提示 Claude 4.7+ 新 tokenizer 对同样文本约多产生 30% token，跨模型比价不能只看每百万 token 标价。</div>
+  </div>
+</section>
+
+<section id="semi">
+  <div class="sec-head"><div><div class="sec-num">Part 1.2 · Semi-Standard</div><h2>半标准费：缓存、上下文阶梯与折扣</h2></div></div>
+
+  <h3>① 缓存三件套：写入费 / 命中价 / 存储费 <span class="tag">最容易被低估的成本项</span></h3>
+  <div class="card tight"><div class="table-wrap"><table>
+    <thead><tr><th>厂商</th><th>缓存写入（创建）</th><th class="r">命中折扣</th><th>缓存存储费</th><th>关键口径</th></tr></thead>
+    <tbody>
+      <tr><td class="model">OpenAI</td><td>30m 1.25× / 12h 2.5×</td><td class="r num">0.05×–0.1×</td><td><span class="badge green">无</span> <small>官方明确非附加费</small></td><td>最小可缓存前缀 1,024 token</td></tr>
+      <tr><td class="model">Anthropic</td><td>5m 1.25× / 1h 2×</td><td class="r num">0.025×–0.1×</td><td><span class="badge green">无</span></td><td>5m 读 1 次回本、1h 读 2 次回本；可与 Batch 叠加</td></tr>
+      <tr><td class="model">Google Gemini</td><td>隐式免费至 2027-01-12，之后 1.25×</td><td class="r num">0.05× / 0.1×</td><td><span class="badge red">显式收</span> <small>Flash 系 $1.00/MTok/小时，Pro 系 $4.50（模型系列差异，非平台差异）；3.8/3.6 Flash 促销 $0.50 至 2026-12-31；隐式（含 12h SSD）免费</small></td><td>显式缓存按 token·小时比例计费；详见下方「缓存生命周期」</td></tr>
+      <tr><td class="model">阿里云百炼</td><td>显式 125% / 隐式 100%</td><td class="r num">显式 10% / 隐式 20%</td><td><span class="badge green">无</span></td><td>特例：DeepSeek Flash 2%、GLM-5.4 25%、MiniMax-M4 6%；显式与隐式互斥</td></tr>
+      <tr><td class="model">火山方舟</td><td>隐式免费</td><td class="r num">约 20%</td><td><span class="badge amber">显式 0.017 元/MTok/小时</span> <small>默认 TTL 3 天、最长 7 天；隐式免收</small></td><td>显式 Prefix 创建需 ≥256 token</td></tr>
+      <tr><td class="model">月之暗面 Kimi</td><td>5min 100% / 1h 200%</td><td class="r num">10%</td><td><span class="badge green">无</span></td><td>输入 = 未命中 + 命中 + 写入，三者互斥不重复计费</td></tr>
+      <tr><td class="model">智谱 BigModel</td><td>未查到独立写入费</td><td class="r num">25%（GLM-5.4）</td><td><span class="badge amber">限时免费</span> <small>标准期费率未公开</small></td><td>—</td></tr>
+      <tr><td class="model">DeepSeek</td><td>无显式写入概念</td><td class="r num">2%–3.33%</td><td><span class="badge green">无</span></td><td>自动前缀缓存；命中价省约 97%–98%</td></tr>
+      <tr><td class="model">腾讯 / 阶跃 / 百度 / MiniMax / 商汤 / 讯飞</td><td>未查到公开写入费或表内为空</td><td class="r num">4%–20%</td><td>未查到公开口径</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><strong>结论：</strong>缓存命中率对买方是降本神器，对卖方却压缩毛利。国海证券敏感性分析显示，DeepSeek V4 Pro 缓存命中率每提高 5%，厂商毛利率下滑约 3.2 个百分点（读价远低于普通输入价，成本不变）。因此 2026 年出现「显式缓存写入费」与「命中价上调」的双向修正（DeepSeek V4-Pro 高峰命中 0.025→0.30 元；阶跃 Step 5 Preview 命中 0.35→0.70 元）。</div></div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="margin-top:0">② 长上下文阶梯 <span class="tag">整单跳档，非超额累进</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>厂商</th><th>阈值</th><th>幅度</th></tr></thead>
+        <tbody>
+          <tr><td class="model">OpenAI</td><td class="num">&gt;272K 输入（含缓存）</td><td>全单 input/cache ×2、output ×1.5</td></tr>
+          <tr><td class="model">Anthropic</td><td>4.6+ 1M 内<strong>无加价</strong>；Haiku 5.5 &gt;100K</td><td>Haiku 全单 ×5</td></tr>
+          <tr><td class="model">Google</td><td>Gemini 4 无阶梯；3.1 Pro / 2.5 Pro &gt;200K</td><td>全单 input ×2、output ×1.5</td></tr>
+          <tr><td class="model">xAI</td><td class="num">≥200K</td><td>全单所有 token ×2</td></tr>
+          <tr><td class="model">阿里云百炼</td><td>128K / 256K 分档</td><td>全单跳档，最高 6×（qwen-plus 0.8→4.8 元）</td></tr>
+          <tr><td class="model">火山方舟</td><td>32K / 128K / 256K</td><td>全单跳档 1.5–3×</td></tr>
+          <tr><td class="model">智谱 / MiniMax M3</td><td>32K / 512K</td><td>全单 ×2</td></tr>
+          <tr><td class="model">DeepSeek / Kimi K3 / GLM-5.4 / Step 5</td><td>1M 统一价</td><td><span class="badge green">无阶梯</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="note danger" style="margin-bottom:0">273K 输入的请求比 272K 贵约一倍，且<strong>输出也跟着涨价</strong>；长请求在阈值前做摘要或分片通常更划算。</div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">③ Batch / 错峰 / 优先级 / 合规溢价</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>类型</th><th>折扣 / 加价</th><th>代表厂商</th></tr></thead>
+        <tbody>
+          <tr><td class="model">Batch 异步</td><td><span class="badge green">5 折</span> / 6 折 / 8 折 / 无</td><td>5 折：OpenAI、Anthropic、Google、Mistral、Azure、Bedrock、阿里、智谱、火山、腾讯、硅基流动；6 折 Kimi；8 折 xAI；Together 多数不打折</td></tr>
+          <tr><td class="model">错峰 / 峰谷</td><td><span class="badge green">空闲 5 折</span> / 夜间 4 折</td><td>DeepSeek（工作日 9–12、14–18 高峰）、百度 ERNIE-5.5-Flash（8–22 高峰）、阿里夜间 22–08 的 qwen3.8 系列 4 折；OpenAI 后台 2h −30%、8h −40%</td></tr>
+          <tr><td class="model">Priority / Fast</td><td><span class="badge amber">1.5×–2×</span></td><td>OpenAI Fast 2×、Anthropic Fast 2×、Google Priority 1.8–2×、xAI 2×、MiniMax 1.5×、火山在线低延迟约 2×</td></tr>
+          <tr><td class="model">数据驻留 / 合规</td><td><span class="badge amber">+10% / +40%</span></td><td>+10%：OpenAI 区域/FedRAMP、Anthropic US-only、Google 非全球、xAI 美国、Mistral EU/US、Azure Data Zone；+40%：OpenAI Private Inference</td></tr>
+          <tr><td class="model">工具 / 存储按次</td><td>按次 / 按 GB·天</td><td>Web search $10/1,000 次；百度联网搜索 0.004 元/次、AI 搜索 0.036 元/次；智谱搜索 0.01–0.05 元/次；火山 Managed Agents 沙箱 0.5–4 元/小时；OpenAI File search $0.10/GB/天</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note" style="margin-bottom:0"><strong>互斥规则：</strong>百炼 Batch 与缓存折扣不同时生效；显式与隐式缓存单请求互斥；Anthropic Fast 不可与 Batch 同用。Anthropic 是少数允许「Batch + 缓存」叠加的厂商。</div>
+    </div>
+  </div>
+
+  <h3>举例子：一次 1.52M 输入的实际消耗 <span class="tag">真实案例 · 长上下文 × 高缓存命中</span></h3>
+  <div class="card">
+    <div class="case-grid">
+      <div class="case-shot">
+        <div class="case-shot-head"><span class="badge blue">真实案例</span><span>平台 Token 消耗明细</span></div>
+        <img src="assets/images/token-usage-case.png" alt="平台 Token 消耗明细：总计 1,525,479，输入 1,524,532，缓存命中 1,304,320，缓存未命中 220,212，缓存写入 0，输出 947，缓存命中率 85.6%" />
+        <div class="case-shot-foot">输入 ≈ <b>1.52 MTok</b>，占总 Token 的 <b>99.94%</b>，是输出的 <b>1,610 倍</b>；缓存写入为 0，说明走的是<b>隐式缓存</b>，无写入溢价与按小时存储费。</div>
+      </div>
+      <div>
+        <div class="formula" style="margin-top:0">以 DeepSeek V4-Pro 高峰刊例价示意：<em>输入 9 元 / 命中 0.30 元 / 输出 27 元（每 MTok）</em></div>
+        <div class="case-bars">
+          <div class="case-bar"><span>实际 85.6% 命中</span><div class="track"><div class="fill actual" style="width:17.5%"></div></div><b class="num">¥2.40</b></div>
+          <div class="case-bar"><span>若无缓存</span><div class="track"><div class="fill nocache" style="width:100%"></div></div><b class="num">¥13.75</b></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>计费项</th><th class="r">实际（85.6% 命中）</th><th class="r">若无缓存</th></tr></thead>
+          <tbody>
+            <tr><td>输入命中 1.30432 MTok × 0.30</td><td class="r num">¥0.39</td><td class="r num">¥11.74</td></tr>
+            <tr><td>输入未命中 0.220212 MTok × 9</td><td class="r num">¥1.98</td><td class="r num">—</td></tr>
+            <tr><td>输出 0.000947 MTok × 27</td><td class="r num">¥0.03</td><td class="r num">¥0.03</td></tr>
+            <tr><td class="model"><b>合计</b></td><td class="r num"><b>¥2.40</b></td><td class="r num"><b>¥13.75</b></td></tr>
+          </tbody>
+        </table></div>
+        <div class="note warn" style="margin-bottom:0"><strong>结论：</strong>85.6% 命中率把买方账单压低约 <b>82.5%</b>（¥13.75 → ¥2.40），但卖方仍承担 1.30 MTok 的推理成本，其中 85.6% 仅按输入价的 <b>3.33%</b> 收费——这正是「买方降本神器、卖方压缩毛利」的现实样本。同时，1.52M 输入远超 272K / 200K / 128K / 32K 等跳档阈值；若在同一请求内触发阶梯，整单还可能再 ×2–6，长上下文场景必须优先核对缓存口径与阈值。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cachelife">
+  <div class="sec-head"><div><div class="sec-num">Part 1.2+ · Cache Lifecycle &amp; Storage Fee</div><h2>缓存生命周期与存储时间费用</h2><p class="sec-desc">先分清隐式与显式缓存，再逐家核查 TTL、命中续期、过期重计费与按小时存储费。</p></div></div>
+
+  <div class="card">
+    <h3 style="margin-top:0">缓存的三种计费方式 <span class="tag">厂商具体价格见下方全量对照</span></h3>
+    <div class="grid-3">
+      <div class="lcard" style="box-shadow:none;border-color:#bcd4ff;background:#f5f9ff"><div class="lc-h"><span class="lc-n">1</span>命中折扣型 <span class="badge blue">隐式</span></div><p>写入 <b>0 溢价</b> + 命中价约 <b>2%–25%</b>，一般不单列存储费。</p></div>
+      <div class="lcard" style="box-shadow:none;border-color:#b8e3de;background:#f2fbf9"><div class="lc-h"><span class="lc-n">2</span>写入溢价型 <span class="badge teal">隐式 / 显式断点</span></div><p>写入 <b>1×–2.5×（100%–250%，短 TTL 档常为 1×）</b> + 命中约 <b>0.025×–0.1×</b>，一般不单列存储费。</p></div>
+      <div class="lcard" style="box-shadow:none;border-color:#f3d29b;background:#fffaf2"><div class="lc-h"><span class="lc-n">3</span>按时长存储费型 <span class="badge amber">显式持久化</span></div><p>另按 <b>token·小时</b>收存储费，到期不自动重建。</p></div>
+    </div>
+    <div class="note" style="margin-bottom:0">未命中均按标准输入价；过期重建按所属方式重新计费。</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">缓存的两种生命周期 <span class="tag">TTL 决定命中能否续期</span></h3>
+    <div class="grid-2">
+      <div class="lcard" style="box-shadow:none;border-color:#b8e3de;background:#f2fbf9">
+        <div class="lc-h"><span class="lc-n">A</span>滑动 TTL <span class="badge green">命中即续期</span></div>
+        <div class="ttl-line"><span class="tag-sm">写入</span><span class="seg"></span><span class="dot"></span><span class="seg"></span><span class="dot"></span><span class="seg"></span><span class="dot"></span><span class="tag-sm">持续续期</span></div>
+        <p>间隔 ≤ TTL 免费续期；超期失效，按写入价重建。<small>代表：OpenAI 30m / Anthropic / Kimi / 百炼 / 百度显式</small></p>
+      </div>
+      <div class="lcard" style="box-shadow:none;border-color:#f3d29b;background:#fffaf2">
+        <div class="lc-h"><span class="lc-n">B</span>固定 TTL / best-effort <span class="badge amber">到期必重建</span></div>
+        <div class="ttl-line"><span class="tag-sm">写入</span><span class="seg amber"></span><span class="dot amber"></span><span class="tag-sm">到期</span><span class="seg amber"></span><span class="tag-sm">重建</span></div>
+        <p>命中不重置；到期按原价重算并重新计费。<small>代表：火山显式 / Google 隐式 / DeepSeek / 阶跃</small></p>
+      </div>
+    </div>
+  </div>
+
+  <h3>全厂商缓存 TTL / 续期 / 存储费 / 过期重计费对照 <span class="tag" id="cacheCount"></span></h3>
+  <div class="card tight">
+    <div class="controls">
+      <div class="tabs" id="cacheTabs"><button class="active" data-ct="all">全部</button><button data-ct="cn">国内</button><button data-ct="global">海外</button><button data-ct="implicit">仅隐式</button><button data-ct="explicit">仅显式</button><button data-ct="storage">仅按小时收存储费</button></div>
+      <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cacheSearch" placeholder="搜索厂商 / TTL / 存储费…" /></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr>
+      <th>厂商 / 平台</th><th>隐式 / 显式</th><th>缓存类型</th><th>存储方式</th><th>TTL 与续期机制</th><th class="r">写入费</th><th class="r">命中价</th><th>缓存存储费（按小时）</th><th>过期 / 逐出后重计费</th><th>来源</th>
+    </tr></thead><tbody id="cacheBody"></tbody></table></div>
+    <div class="note warn"><strong>重要修正与口径提醒：</strong>Google 显式缓存存储费 <b>$1.00 / 1M / 小时是 Flash / Flash-Lite 系列，$4.50 / 1M / 小时是 Pro 系列</b>（模型系列差异，不是 Gemini API 与 Vertex 的平台差异；3.8/3.6 Flash 促销 $0.50 至 2026-12-31，2027-01-01 起 $1.00）。Google <b>隐式</b>缓存（含 Gemini 4 最长 12h SSD 持久层）官方明确「You pay no storage fees」，但属 best-effort 不保证保留，<b>2027-01-12</b> 起 Gemini 4 写入收 1.25×。智谱「缓存存储限时免费」未公布结束日期与后续单价，且能力文档写「命中通常为 50%」与定价页实际 20%–25% 冲突，<b>以定价页为准</b>。</div>
+  </div>
+
+</section>
+
+<section id="platform">
+  <div class="sec-head"><div><div class="sec-num">Part 1.3 &amp; 1.4 · Platform &amp; Non-Standard</div><h2>平台费与非标商务项</h2><p class="sec-desc">国内原厂普遍不收独立接入费或网关月费，平台费沉淀为预留容量、专属实例与订阅套餐。</p></div></div>
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="margin-top:0">平台费公开口径</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>形式</th><th>公开价格 / 结构</th></tr></thead>
+        <tbody>
+          <tr><td class="model">预留吞吐 TPM</td><td>百炼 Qwen3.8-Max 34.56 / 103.68 元/kTPM·天（起步 200k 输入 + 20k 输出，1–365 天）；Azure PTU 最低 15 PTUs，$1/小时、$260/月、$2,652/年；Google GSU $1,200/周～$2,000/月（1 年）；OpenAI Scale Tier $750/unit/天起（最短 30 天）</td></tr>
+          <tr><td class="model">专属模型单元</td><td>火山方舟 A/B/C/D 型 <b>16,700 / 10,400 / 7,100 / 12,800 元/个·月</b>（不调用也收）；腾讯通用 B 型 20,506 元/个·月、AICC 机密推理 4,101 元/个·月；百度算力单元 9,000–15,000 元/月；硅基流动预留实例 386,100–772,200 元/组·月</td></tr>
+          <tr><td class="model">私有化 / 云端私有化</td><td>智谱公开年套餐：GLM-4.5 <b>110 万元/年</b>、GLM-4.5-Air <b>50 万元/年</b>（含算力单元+训练语料）；其余厂商联系销售、项目制</td></tr>
+          <tr><td class="model">订阅套餐</td><td>阿里 Token Plan 39–312 元/月（团队 150–1,298 元/席位）；火山 Coding Plan 40/200 元、Agent Plan 40–1,000 元；阶跃 99/199/399 元；讯飞 50/200/800 元；百度 4.9–299.9 元；智谱 Coding Plan Lite 118 / Pro 538 / Max 1,078 元</td></tr>
+          <tr><td class="model">SLA 保障</td><td>百炼模型推理 ≥<b>99.9%</b>（未达标赔 10%/25%/50% 代金券；<b>排除</b> Token Plan、DTU/MU、三方直供、免费模型）；腾讯 ≥<b>99.5%</b>（覆盖 Token Plan 企业版）；百度 ≥<b>99.9%</b>。<b>无厂商单列 SLA 加价项</b></td></tr>
+          <tr><td class="model">网关 / 聚合</td><td><b>OpenRouter</b>：token 原价透传，充值收 5.5%（Standard）/ 8%（Business）平台费；BYOK 每月 $25,000 内免费、超出 5%；<b>Bedrock 智能提示路由 $1.00/1,000 请求</b>（官方称最多降本 30%）</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">非标商务项：一客一议实况</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>分项</th><th>市场实况</th></tr></thead>
+        <tbody>
+          <tr><td class="model">账期 / 年框 / 保底量</td><td><span class="badge red">无原厂公开费率</span><br><small>可见入口：讯飞「预计采购 5 万元以上可申请专属报价」；中软国际「基础平台年费 + Token 按量计费」；火山 HiAgent 大型年框 300–1,000 万元/年（社区文章，非官方刊例）；OpenRouter 企业年度承诺</small></td></tr>
+          <tr><td class="model">合规 / 数据隔离 / 审计</td><td>明码标价的只有海外区域/机密推理溢价 +10%/+40%；国内通过 AICC 机密推理（腾讯）、ZDR 认证（硅基流动）、等保/信创/私有化项目交付，无独立公开价</td></tr>
+          <tr><td class="model">优化分成</td><td><span class="badge red">全部无公开口径</span><br><small>行业已出现「Token 分成 + FDE 驻场」：中软国际 × 月之暗面「登月计划」按 Token 消耗收益分成；智谱 GLM 开源模型在海外云托管按调用量分成（比例未公开）</small></td></tr>
+          <tr><td class="model">模型路由 / 混搭策略</td><td><span class="badge red">无独立公开费率</span><br><small>火山明确 router 模型暂不收费、按实际路由到的模型计费；Step Plan / 百度词元所 / 硅基流动 TokenPlus 打包进套餐；OpenRouter auto 不加价</small></td></tr>
+        </tbody>
+      </table></div>
+      <div class="note" style="margin-bottom:0"><strong>分层原因：</strong>token 计费只覆盖推理，但企业上线的前置成本（语料清洗、SFT、知识库、流程对齐、安全审计、合规适配）一次性发生、不随调用量摊薄；且模型生命周期以「月」计，训练算力须持续再投入。因此平台费和非标项承担固定成本与交付风险的回收。</div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="sec-head"><div><div class="sec-num">Interactive · Cost Simulator</div><h2>B 端成本测算器</h2><p class="sec-desc">设定用量与计费模式，实时对比各家在不同模型下的变动价格；下方「费用拆解」独立展示明细。</p></div><button id="resetCalc" class="hint" style="border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:8px;cursor:pointer">恢复默认场景</button></div>
+
+  <div class="card tight model-filter">
+    <div class="mf-title">选择对比模型 <span class="hint">点击筛选，含 3 个显式持久化缓存方案</span></div>
+    <div class="checks" id="modelChecks"></div>
+  </div>
+
+  <div class="card">
+    <div class="calc">
+      <div>
+        <div class="grp-title">① 用量输入</div>
+        <div class="field"><label>会话次数 <span id="vCalls">1,000</span></label><input type="range" id="calls" min="100" max="10000" step="100" value="1000"></div>
+        <div class="field-row">
+          <div class="field"><label>单次输入 token</label><input type="number" id="inTok" value="100000" min="1000" step="1000"></div>
+          <div class="field"><label>单次输出 token</label><input type="number" id="outTok" value="10000" min="100" step="500"></div>
+        </div>
+        <div class="grp-title">② 计费模式</div>
+        <div class="field"><label>缓存命中率（TTL 存活时） <span id="vHit">90%</span></label><input type="range" id="hit" min="0" max="95" step="5" value="90"></div>
+        <div class="field-row">
+          <div class="field"><label>会话间隔（小时）<span id="vInterval" class="hint">vs TTL</span></label><input type="number" id="interval" value="0.5" min="0.01" max="720" step="0.1"></div>
+          <div class="field"><label>显式缓存存储时长（小时）</label><input type="number" id="cacheHours" value="72" min="1" max="720" step="1"></div>
+        </div>
+        <div class="field" style="margin-bottom:0"><label>计费项开关</label>
+          <div class="checks">
+            <label><input type="checkbox" id="optWrite" checked> 计入缓存写入溢价（过期重写同样适用）</label>
+            <label><input type="checkbox" id="optStorage" checked> 计入按小时缓存存储费（火山/百度/Google 显式）</label>
+            <label><input type="checkbox" id="optBatch"> Batch 5 折（不与百炼缓存叠加）</label>
+            <label><input type="checkbox" id="optOffpeak"> DeepSeek / 百度空闲时段 5 折</label>
+            <label><input type="checkbox" id="optLong"> 单次输入 &gt;272K 触发长上下文跳档</label>
+          </div>
+        </div>
+        <div class="formula" id="formulaBox" style="margin-top:14px"></div>
+      </div>
+      <div>
+        <div class="calc-sum" id="calcSum"></div>
+        <div class="calc-bars" id="calcBars"></div>
+        <div class="note" style="margin-bottom:0">按各厂高峰/标准刊例价示意测算，不含工具调用、平台费与非标项；汇率按 1 USD ≈ 7.2 CNY。详细费用拆解见下方独立表格。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head" style="margin-bottom:14px">
+      <div><div class="sec-num">Cost Breakdown · 联动上方测算器</div><h3 style="margin:0;font-size:18px">费用拆解（含 TTL 状态与存储费）</h3><p class="sec-desc">随上方参数实时联动，逐项列出命中费、写入/未命中费、按小时存储费与输出费。</p></div>
+      <span class="hint">单位：人民币元（含汇率折算）</span>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>模型</th><th>缓存方案</th><th>TTL 状态</th><th class="r">命中费</th><th class="r">写入/未命中</th><th class="r">存储费</th><th class="r">输出费</th><th class="r">合计</th></tr></thead>
+      <tbody id="calcDetail"></tbody>
+    </table></div>
+    <div class="note" style="margin-bottom:0">测算假设：① <b>滑动 TTL</b> 模型只要「会话间隔 ≤ TTL」即可持续续期，超过则每次都需重写；<b>固定 TTL</b> 模型每 ⌊TTL / 间隔⌋ 次会话重建一次；<b>未公开 TTL</b> 的 best-effort 模型沿用滑块命中率。② 按小时存储费 = 单次写入缓存的前缀 token × 存储单价 × ⌈存储小时⌉（自然小时账期，不足 1 小时按 1 小时计；仅对显式持久化方案生效）。③ 未含工具调用、平台费与非标项；汇率按 1 USD ≈ 7.2 CNY。<strong>目的不是精确报价，而是展示「缓存命中率、TTL 过期重建、写入溢价与存储时长」对账单的相对影响。</strong></div>
+  </div>
+</section>
+
+<section id="business">
+  <div class="sec-head"><div><div class="sec-num">Part 2 · Business Models &amp; Margins</div><h2>国内模型工厂：商业模式与毛利空间</h2></div></div>
+
+  <h3>① 玩家分层与盈利模式</h3>
+  <div class="card tight"><div class="table-wrap"><table>
+    <thead><tr><th>层次</th><th>代表</th><th>核心收入</th><th>成本结构</th></tr></thead>
+    <tbody>
+      <tr><td class="model">独立基座模型厂</td><td>智谱、MiniMax、月之暗面、DeepSeek、阶跃、百川</td><td>API token、Coding/Agent 订阅、私有化/本地化、开源托管分成</td><td>GPU 折旧/租赁、推理电力、研发（多为收入 2 倍以上）、销售</td></tr>
+      <tr><td class="model">云厂商 MaaS</td><td>阿里云百炼、火山方舟、百度千帆、腾讯 TokenHub、讯飞星辰</td><td>模型调用 + GPU 云/存储/网络捆绑、资源包、模型单元、一体机</td><td>资本开支折旧、IDC、电力、自研模型研发</td></tr>
+      <tr><td class="model">聚合 / 路由平台</td><td>硅基流动、百度词元所、七牛云、OpenRouter</td><td>抽佣、批零差价、统一账单、预留实例</td><td>上游调用费、网关带宽、SLA/fallback 运维</td></tr>
+      <tr><td class="model">集成 / 应用 / 一体机</td><td>中软国际、金山办公、商汤、华为/神州数码</td><td>平台年费 + 实施人天 + 维保 + Token 分成、软件订阅</td><td>实施人力、硬件 BOM、售前招投标</td></tr>
+    </tbody>
+  </table></div></div>
+
+  <h3>② 公开财务与毛利数据 <span class="tag">财报 / 招股书口径</span></h3>
+  <div class="card tight"><div class="table-wrap"><table>
+    <thead><tr><th>公司</th><th>期间</th><th class="r">收入</th><th class="r">综合毛利率</th><th>AI / 相关分部关键披露</th></tr></thead>
+    <tbody>
+      <tr><td class="model">智谱 <span class="vendor">02513.HK</span></td><td>2025 全年</td><td class="r num">7.243 亿元</td><td class="r num">41.0%</td><td>云端部署 1.904 亿（毛利 18.9%）；本地化 5.340 亿（毛利 48.8%，2024 为 66.0%）；研发 31.80 亿、净亏 47.18 亿</td></tr>
+      <tr style="background:#f2f8ff"><td class="model">智谱 <span class="badge blue">核心样本</span></td><td><b>2026H1</b></td><td class="r num"><b>9.54 亿元</b></td><td class="r num"><b>26.4%</b></td><td><b>开放平台及 API 8.25 亿（+2735.7%，占 86.5%），毛利率 −0.4%→24.6%</b>；本地化 1.29 亿（13.5%）；研发 21.31 亿（营收 2.23 倍）；净亏 20.72 亿；8 月底 ARR <b>16 亿美元</b>、用户 740 万、调用量 +40 倍、API 均价 +101%、单位 token 推理成本 −80%</td></tr>
+      <tr><td class="model">MiniMax <span class="vendor">00100.HK</span></td><td>2026H1</td><td class="r num">1.166 亿美元</td><td class="r num">17.9%</td><td>开放平台及企业服务 7,392.9 万美元（+703.1%，占 63.4%）；AI 原生产品 4,264.4 万（36.6%）；海外收入 60.8%；销售成本 +258%（推理算力）；研发 2.97 亿美元</td></tr>
+      <tr><td class="model">商汤 <span class="vendor">00020.HK</span></td><td>2026H1</td><td class="r num">29.11 亿元</td><td class="r num">41.4%</td><td>生成式 AI 收入 23.3 亿（近 80%）；销售成本中硬件及分包 67.6%、AIDC 折旧+运营由 11.5% 升至 31.1%；Non-IFRS 经调整净亏 3.86 亿</td></tr>
+      <tr><td class="model">科大讯飞 <span class="vendor">002230.SZ</span></td><td>2026H1</td><td class="r num">116.23 亿元</td><td class="r num">39.75%</td><td><b>开放平台 37.05 亿（+36.01%），毛利率 20.21%</b>；大模型 API 及 MaaS 约 +70%；研发 30.07 亿（>25%）；归母净亏 2.04 亿</td></tr>
+      <tr><td class="model">百度</td><td>2026Q3</td><td class="r num">AI 业务 132 亿</td><td class="r num">35.43%</td><td>智能云基础设施 82 亿（+94%），GPU 云 +191%；千帆 MaaS 外部客户 token 调用收入 <b>+1,159%</b></td></tr>
+      <tr><td class="model">阿里巴巴</td><td>FY2027Q2</td><td class="r num">集团 2,715 亿</td><td class="r num">未单列</td><td>AI 云与算力服务 609.73 亿（+53%），经调整 EBITA 88.38 亿（<b>利润率 14.5%</b>）；AI 相关产品 179.18 亿（占阿里云外部经常性收入 49%）；管理层称资本开支回收期约 <b>3 年</b></td></tr>
+      <tr><td class="model">腾讯</td><td>2026Q3</td><td class="r num">2,073 亿元</td><td class="r num">56%</td><td>云服务 +35%、MaaS 环比增 2 倍以上；<b>新 AI 产品对单季经营盈利净拖累约 152 亿元</b>；折旧 137.01 亿（+55.6%）</td></tr>
+      <tr style="background:#f6f8fc"><td class="model">Anthropic <span class="vendor">海外对照 · ANT</span></td><td>2026H1 (S-1)</td><td class="r num">162.86 亿美元</td><td class="r num">85.4%</td><td>销售成本 23.80 亿美元；研发 97.41 亿、付三大云销售推广 38 亿；<b>计入全部算力开支后约 45%</b>；75%–85% ARR 来自按量 API；48% 收入经云市场；NRR 约 900%</td></tr>
+    </tbody>
+  </table></div>
+  </div>
+
+  <h3>③ 毛利空间与敏感项（不同口径不可混用）</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="margin-row"><div>国内 API 实际财报 / 券商<b><small>智谱 24.6% · 讯飞开放平台 20.21%</small></b></div><div class="margin-track"><div class="margin-fill" style="width:30%;background:#2a5bd7"></div></div><div class="margin-val num">20%–40%</div></div>
+      <div class="margin-row"><div>国内单模型理论推理毛利<b><small>仅扣 GPU 租赁、60% 利用率</small></b></div><div class="margin-track"><div class="margin-fill" style="width:84%;background:#0d9488"></div></div><div class="margin-val num">79%–85%+</div></div>
+      <div class="margin-row"><div>国内私有化 / 本地化<b><small>智谱 2025 由 66.0%→48.8%</small></b></div><div class="margin-track"><div class="margin-fill" style="width:52%;background:#c27803"></div></div><div class="margin-val num">45%–55%</div></div>
+      <div class="margin-row"><div>海外 API / 推理（S-1 / SemiAnalysis）<b><small>Anthropic 85.4%；综合 60% 中段</small></b></div><div class="margin-track"><div class="margin-fill" style="width:85%;background:#0f8a5f"></div></div><div class="margin-val num">60%–85%</div></div>
+      <div class="margin-row"><div>Anthropic 全算力口径<b><small>计入训练与免费用户</small></b></div><div class="margin-track"><div class="margin-fill" style="width:45%;background:#64748b"></div></div><div class="margin-val num">约 45%</div></div>
+      <div class="margin-row"><div>OpenAI 综合（媒体估算）<b><small>约 46% 推理成本补贴免费用户</small></b></div><div class="margin-track"><div class="margin-fill" style="width:33%;background:#d33d4b"></div></div><div class="margin-val num">33%–39%</div></div>
+      <div class="formula" style="margin-top:14px">每百万输出 token 成本 ≈ <em>每小时算力成本</em> ÷ (峰值吞吐 × 3600 × 平均利用率 / 1e6)<br>示例：8 卡 128 元/小时、10,000 tok/s → 利用率 70%/50%/30% 对应 <em>5.1 / 7.1 / 11.9 元</em>；输出定价 10 元时，30% 利用率即亏本</div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">三个决定性变量</h3>
+      <div class="lcard" style="margin-bottom:12px;box-shadow:none"><div class="lc-h"><span class="lc-n">1</span>GPU 利用率是盈亏分水岭</div><p>行业普遍 40%–50%，头部 70%+。伯恩斯坦测算昇腾 950DT 跑 DeepSeek V4.1 Flash 在 60% 利用率下推理毛利 <b>79%</b>、回本 11.4 个月（GB200 约 72% / 18.1 个月）。vLLM PagedAttention 把显存利用率从 20%–40% 提到 90%+，连续批处理提吞吐 2–5 倍。</p></div>
+      <div class="lcard" style="margin-bottom:12px;box-shadow:none"><div class="lc-h"><span class="lc-n">2</span>缓存命中率双向影响</div><p>卖方每提高 5% 命中率毛利降约 3.2pct；但工程上又是降本核心：NVIDIA GTC26 全局 KV Cache 使命中率 +39%、单位 token 综合成本降至 <b>24%</b>；MiniMax MFlashKV 把冷 KV 转存国产 SSD，存储成本降约 <b>99.4%</b>。</p></div>
+      <div class="lcard" style="box-shadow:none"><div class="lc-h"><span class="lc-n">3</span>付费流量占比决定净利</div><p>免费层是最大毛利黑洞。腾讯研究院调研 AI 用户付费比例仅 <b>9.8%</b>，日活付费比例 18.5%；OpenAI 约 46% 推理成本补贴免费用户；腾讯新 AI 产品单季经营利润拖累约 152 亿元。规模效应存在，但被折旧刚性与免费层对冲。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="logic">
+  <div class="sec-head"><div><div class="sec-num">Part 3 · Underlying Logic &amp; GTM</div><h2>底层业务逻辑与市场推广方式</h2></div></div>
+  <h3>底层业务逻辑：从算力到账单的传导链</h3>
+  <div class="flow-wrap">
+  <svg class="flow-svg" viewBox="0 0 1240 292" role="img" aria-label="从算力投入、token 计量、四层定价、量价分层到现金流回流的传导链">
+    <defs>
+      <marker id="flowArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="#2a5bd7"/>
+      </marker>
+      <marker id="flowArrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="#0d9488"/>
+      </marker>
+    </defs>
+
+    <line x1="226" y1="81" x2="258" y2="81" stroke="#2a5bd7" stroke-width="2.5" marker-end="url(#flowArrow)"/>
+    <line x1="474" y1="81" x2="506" y2="81" stroke="#2a5bd7" stroke-width="2.5" marker-end="url(#flowArrow)"/>
+    <line x1="722" y1="81" x2="754" y2="81" stroke="#2a5bd7" stroke-width="2.5" marker-end="url(#flowArrow)"/>
+    <line x1="970" y1="81" x2="1002" y2="81" stroke="#0d9488" stroke-width="2.5" marker-end="url(#flowArrowTeal)"/>
+
+    <g>
+      <rect x="16" y="18" width="208" height="126" rx="12" fill="#ffffff" stroke="#dbe4f0"/>
+      <rect x="16" y="18" width="208" height="4" rx="2" fill="#2a5bd7"/>
+      <text x="32" y="44" font-size="11" font-weight="700" letter-spacing="1" fill="#2a5bd7">01</text>
+      <text x="32" y="72" font-size="16" font-weight="700" fill="#131c31">算力投入</text>
+      <text x="32" y="98" font-size="12" fill="#33415c">CapEx 与折旧刚性</text>
+      <text x="32" y="120" font-size="12" fill="#64748b">前置成本不随调用摊薄</text>
+    </g>
+    <g>
+      <rect x="264" y="18" width="208" height="126" rx="12" fill="#ffffff" stroke="#dbe4f0"/>
+      <rect x="264" y="18" width="208" height="4" rx="2" fill="#2a5bd7"/>
+      <text x="280" y="44" font-size="11" font-weight="700" letter-spacing="1" fill="#2a5bd7">02</text>
+      <text x="280" y="72" font-size="16" font-weight="700" fill="#131c31">token 计量</text>
+      <text x="280" y="98" font-size="12" fill="#33415c">Prefill 并行 / Decode 串行</text>
+      <text x="280" y="120" font-size="12" fill="#64748b">输出价 2.5–5× 输入</text>
+    </g>
+    <g>
+      <rect x="512" y="18" width="208" height="126" rx="12" fill="#ffffff" stroke="#dbe4f0"/>
+      <rect x="512" y="18" width="208" height="4" rx="2" fill="#2a5bd7"/>
+      <text x="528" y="44" font-size="11" font-weight="700" letter-spacing="1" fill="#2a5bd7">03</text>
+      <text x="528" y="72" font-size="16" font-weight="700" fill="#131c31">四层定价</text>
+      <text x="528" y="98" font-size="12" fill="#33415c">标准→半标准→平台→非标</text>
+      <text x="528" y="120" font-size="12" fill="#64748b">覆盖推理·负载·容量·交付</text>
+    </g>
+    <g>
+      <rect x="760" y="18" width="208" height="126" rx="12" fill="#ffffff" stroke="#dbe4f0"/>
+      <rect x="760" y="18" width="208" height="4" rx="2" fill="#c27803"/>
+      <text x="776" y="44" font-size="11" font-weight="700" letter-spacing="1" fill="#c27803">04</text>
+      <text x="776" y="72" font-size="16" font-weight="700" fill="#131c31">量价分层</text>
+      <text x="776" y="98" font-size="12" fill="#33415c">经济型逼近边际成本</text>
+      <text x="776" y="120" font-size="12" fill="#64748b">旗舰绑定能力溢价</text>
+    </g>
+    <g>
+      <rect x="1008" y="18" width="208" height="126" rx="12" fill="#e6f7f5" stroke="#0d9488" stroke-width="1.5"/>
+      <rect x="1008" y="18" width="208" height="4" rx="2" fill="#0d9488"/>
+      <text x="1024" y="44" font-size="11" font-weight="700" letter-spacing="1" fill="#0b6f66">05 · 方向结论</text>
+      <text x="1024" y="72" font-size="16" font-weight="700" fill="#0b5e57">现金流回流</text>
+      <text x="1024" y="98" font-size="12" fill="#0b5e57">从卖单价转向锁定回款</text>
+      <text x="1024" y="120" font-size="12" fill="#0b6f66">把浮动按量变可预测现金</text>
+    </g>
+
+    <rect x="16" y="182" width="1200" height="92" rx="12" fill="#f6f9ff" stroke="#cfe0ff"/>
+    <text x="34" y="207" font-size="12" font-weight="700" fill="#1b3f9e">回款机制 · 把浮动按量收入变成可预测现金</text>
+    <g font-size="12.5" font-weight="600" fill="#1e3a73" text-anchor="middle">
+      <rect x="34" y="220" width="220" height="38" rx="8" fill="#ffffff" stroke="#d7e3fb"/>
+      <text x="144" y="244">预付费 / 资源包</text>
+      <rect x="270" y="220" width="220" height="38" rx="8" fill="#ffffff" stroke="#d7e3fb"/>
+      <text x="380" y="244">年框保底换折扣</text>
+      <rect x="506" y="220" width="220" height="38" rx="8" fill="#ffffff" stroke="#d7e3fb"/>
+      <text x="616" y="244">预留吞吐 · 模型单元</text>
+      <rect x="742" y="220" width="220" height="38" rx="8" fill="#ffffff" stroke="#d7e3fb"/>
+      <text x="852" y="244">Coding / Agent 订阅</text>
+      <rect x="978" y="220" width="220" height="38" rx="8" fill="#ffffff" stroke="#d7e3fb"/>
+      <text x="1088" y="244">云市场托管分成</text>
+    </g>
+    <line x1="1112" y1="180" x2="1112" y2="148" stroke="#0d9488" stroke-width="2.5" marker-end="url(#flowArrowTeal)"/>
+  </svg>
+  </div>
+  <div class="note" style="margin-top:14px"><strong>简单评论：</strong>token 只是结算单位，底层约束是成本刚性；后续方向不只是「按任务 / 结果计费」，更在于<strong>现金流回流效率</strong>——把浮动的按量消耗变成可预测的回款，覆盖算力 CapEx 与折旧。</div>
+
+  <h3>市场推广方式：八类打法矩阵 <span class="tag">按获客杠杆 × 收入确定性划分 · 附公开数据依据</span></h3>
+  <div class="flow-wrap">
+  <svg class="flow-svg" viewBox="0 0 1240 470" role="img" aria-label="八类市场打法二乘二矩阵：横轴为获客杠杆，纵轴为收入确定性，每个象限列两类打法及公开数据">
+    <text x="620" y="26" font-size="12" font-weight="700" fill="#1b3f9e" text-anchor="middle">↑ 锁定回款 · 场景绑定</text>
+    <text x="100" y="48" font-size="11.5" font-weight="650" fill="#64748b">← 产品 / 线上自助</text>
+    <text x="1220" y="48" font-size="11.5" font-weight="650" fill="#64748b" text-anchor="end">渠道 / 交付 →</text>
+    <text x="620" y="446" font-size="12" font-weight="700" fill="#c27803" text-anchor="middle">↓ 按量消耗 · 流量驱动</text>
+
+    <rect x="100" y="60" width="560" height="170" rx="12" fill="#f2fbf9" stroke="#cde8e3"/>
+    <rect x="660" y="60" width="560" height="170" rx="12" fill="#f5f9ff" stroke="#d5e3fb"/>
+    <rect x="100" y="230" width="560" height="170" rx="12" fill="#fffaf2" stroke="#f1dfc2"/>
+    <rect x="660" y="230" width="560" height="170" rx="12" fill="#f6f8fc" stroke="#e1e7f0"/>
+
+    <text x="120" y="86" font-size="11" font-weight="750" letter-spacing="1" fill="#0b6f66">PLG · 获客与高频留存</text>
+    <g>
+      <circle cx="132" cy="126" r="12" fill="#0d9488"/>
+      <text x="132" y="130" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+      <text x="154" y="130" font-size="13.5" font-weight="700" fill="#131c31">免费额度 + 开源权重</text>
+      <text x="154" y="150" font-size="11.5" fill="#64748b">智谱 740 万用户（+144%）、付费 DAU +603%；MiniMax H3 下载 2,400 万+</text>
+      <circle cx="132" cy="182" r="12" fill="#0d9488"/>
+      <text x="132" y="186" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+      <text x="154" y="186" font-size="13.5" font-weight="700" fill="#131c31">Coding / Agent 高频绑定</text>
+      <text x="154" y="206" font-size="11.5" fill="#64748b">GLM Coding 两周用户 +100 万；Claude Code 前 5% 用户支出约 20×</text>
+    </g>
+
+    <text x="680" y="86" font-size="11" font-weight="750" letter-spacing="1" fill="#1b3f9e">生态 · 渠道放大与收入锁定</text>
+    <g>
+      <circle cx="692" cy="126" r="12" fill="#2a5bd7"/>
+      <text x="692" y="130" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+      <text x="714" y="130" font-size="13.5" font-weight="700" fill="#131c31">云市场捆绑与托管分成</text>
+      <text x="714" y="150" font-size="11.5" fill="#64748b">Anthropic 48% 收入经三大云市场；智谱海外云托管 API 分成 10 月起确认</text>
+      <circle cx="692" cy="182" r="12" fill="#2a5bd7"/>
+      <text x="692" y="186" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+      <text x="714" y="186" font-size="13.5" font-weight="700" fill="#131c31">渠道代理 / 集成商 / FDE</text>
+      <text x="714" y="206" font-size="11.5" fill="#64748b">中软国际「登月计划」Token 分成 + FDE；一体机 L1 15% 返佣</text>
+    </g>
+
+    <text x="120" y="256" font-size="11" font-weight="750" letter-spacing="1" fill="#8c5600">电商 / 流量 · 价格与曝光驱动</text>
+    <g>
+      <circle cx="132" cy="296" r="12" fill="#c27803"/>
+      <text x="132" y="300" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+      <text x="154" y="300" font-size="13.5" font-weight="700" fill="#131c31">价格战 → 套餐电商化</text>
+      <text x="154" y="320" font-size="11.5" fill="#64748b">天猫 Token 首日成交额 +450%；京东 2 小时销量 +20 倍；讯飞预存卡 700 抵 1,000</text>
+      <circle cx="132" cy="352" r="12" fill="#c27803"/>
+      <text x="132" y="356" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+      <text x="154" y="356" font-size="13.5" font-weight="700" fill="#131c31">流量营销与榜单</text>
+      <text x="154" y="376" font-size="11.5" fill="#64748b">豆包春晚峰值 633 亿 token/分钟；千问 30 亿请客；单 DAU 获客 69–144 元</text>
+    </g>
+
+    <text x="680" y="256" font-size="11" font-weight="750" letter-spacing="1" fill="#475569">交付 · 行业标杆与聚合渠道</text>
+    <g>
+      <circle cx="692" cy="296" r="12" fill="#64748b"/>
+      <text x="692" y="300" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+      <text x="714" y="300" font-size="13.5" font-weight="700" fill="#131c31">行业标杆与政策绑定</text>
+      <text x="714" y="320" font-size="11.5" fill="#64748b">讯飞招采智能体 200+；商汤服务 4,500+ 客户、老客户贡献 67%</text>
+      <circle cx="692" cy="352" r="12" fill="#64748b"/>
+      <text x="692" y="356" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+      <text x="714" y="356" font-size="13.5" font-weight="700" fill="#131c31">聚合平台 / 词元交易所</text>
+      <text x="714" y="376" font-size="11.5" fill="#64748b">百度词元所首日 100+ 供应商 / 1,000+ 客户；OpenRouter 25 万亿 token/周</text>
+    </g>
+  </svg>
+  </div>
+  <div class="note" style="margin-top:14px"><strong>对 B 端采购的启示：</strong>先算缓存命中率与输出占比再比标价；长请求压在 272K / 200K / 128K / 32K 阈值内；离线走 Batch 5 折、稳定高吞吐谈 TPM 预留；合同锁死 SLA 适用范围并要求披露 tokenizer 版本。</div>
+</section>
+
+<section id="risks">
+  <div class="sec-head"><div><div class="sec-num">Methodology &amp; Caveats</div><h2>口径陷阱、风险与数据不确定性</h2></div></div>
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="margin-top:0">五个最容易多花钱的口径陷阱</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>陷阱</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td><b>缓存命中 ≠ 缓存写入/存储</b>：百炼显式创建 125%、Kimi 1h 写入 200%、火山显式存储 0.017 元/MTok/小时</td></tr>
+          <tr><td class="num">2</td><td><b>优惠互斥</b>：百炼 Batch 与缓存折扣不同时生效；显式与隐式缓存单请求互斥；Anthropic Fast 不可与 Batch 同用</td></tr>
+          <tr><td class="num">3</td><td><b>整单跳档</b>：越线后输入、输出全部按高价档，不是只对超出部分加价</td></tr>
+          <tr><td class="num">4</td><td><b>峰谷时段定义各异</b>：DeepSeek 工作日 9–12/14–18 高峰；百度 ERNIE 8–22 高峰；硅基流动 DeepSeek 低谷 2–8 点</td></tr>
+          <tr><td class="num">5</td><td><b>Tokenizer 口径</b>：Claude 4.7+ 同样文本约多 30% token；同段中文不同模型分词差异明显，「百万 token 低价」不可直接横比</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note danger"><strong>灰色中转风险：</strong>证券时报实测部分中转站售价为官方 1/3–1/2，名义「1.5 折」在高缓存命中负载下实际仅约官方实付 5 折；2026-09 知道创宇测试 100 家中转站、849 组组合中 296 组真实性异常；2026-06 国家安全部提示数据泄露风险，2026-09 网信办通报某 API 中转未做安全评估被责令改正。B 端应只走原厂或合规云 / 备案聚合渠道。</div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">未查到公开口径 / 口径冲突</h3>
+      <ul style="padding-left:18px;font-size:13px;color:var(--ink-2);margin:0">
+        <li><b>全部未公开</b>：12 家国内原厂的独立接入费/网关月费/最低消费、优化分成、模型路由策略费、年框保底折扣与账期、按结果计费标准价；部分厂商缓存写入/存储费与 SLA 百分比。</li>
+        <li><b>分成未公开</b>：智谱与云厂商托管 API 分成比例、中国移动云合作定价细则。</li>
+        <li><b>OpenAI 财务数据</b>：非上市，推理成本 84 亿美元、毛利率 33%–39%、7,500 亿美元长期算力合同等均来自媒体转述，OpenAI 未证实。</li>
+        <li><b>口径冲突</b>：Anthropic 未来算力承诺规模不同报道为 4,170 亿～8,950 亿美元；信通院 500 万亿/日与经济日报图表 140 万亿/日（2026-03）非同一统计口径。</li>
+        <li><b>第三方来源</b>：Meta Model API 价格来自比价站而非 Meta 一手页；部分一体机与私有化毛利区间、HiAgent 报价区间、社区文章与官方价目冲突内容未采信。</li>
+        <li><b>时效</b>：促销价、区域价、限时折扣随时变化，合同前须复核官方控制台；本页按 2026-12-25 刊例价整理。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h4>主要一手与权威来源（检索日 2026-12-25）</h4>
+    <div class="srcgrid">
+      <div>• <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/" target="_blank">DeepSeek 官方定价</a></div>
+      <div>• <a href="https://help.aliyun.com/zh/model-studio/model-pricing" target="_blank">阿里云百炼模型定价</a></div>
+      <div>• <a href="https://console.volcengine.com/ark/region:cn-beijing/docs/model-pricing" target="_blank">火山方舟模型定价</a></div>
+      <div>• <a href="https://docs.bigmodel.cn/cn/guide/start/pricing" target="_blank">智谱 BigModel 定价</a></div>
+      <div>• <a href="https://platform.moonshot.cn/docs/pricing" target="_blank">Kimi 开放平台定价</a></div>
+      <div>• <a href="https://platform.minimax.cn/docs/pricing/overview" target="_blank">MiniMax 开放平台定价</a></div>
+      <div>• <a href="https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya" target="_blank">百度千帆模型定价</a></div>
+      <div>• <a href="https://cloud.tencent.com/document/product/1823/130055" target="_blank">腾讯 TokenHub 定价</a></div>
+      <div>• <a href="https://platform.stepfun.com/docs/zh/pricing/details" target="_blank">阶跃星辰定价</a></div>
+      <div>• <a href="https://developers.openai.com/api/docs/pricing" target="_blank">OpenAI API Pricing</a></div>
+      <div>• <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank">Claude Platform Pricing</a></div>
+      <div>• <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank">Gemini API Pricing</a></div>
+      <div>• <a href="https://docs.x.ai/developers/pricing" target="_blank">xAI Pricing</a></div>
+      <div>• <a href="https://mistral.ai/pricing/api" target="_blank">Mistral Pricing</a></div>
+      <div>• <a href="https://openrouter.ai/pricing" target="_blank">OpenRouter Pricing</a></div>
+      <div>• <a href="https://azure.microsoft.com/en-us/pricing/details/azure-openai/" target="_blank">Azure OpenAI Pricing</a></div>
+      <div>• <a href="https://aws.amazon.com/bedrock/pricing/" target="_blank">AWS Bedrock Pricing</a></div>
+      <div>• <a href="https://www.jjckb.cn/20260901/511a6bc8f7f84993ae650efdee76830f/c.html" target="_blank">经济参考报 · 智谱 2026H1</a></div>
+      <div>• <a href="https://thepaper.cn/newsDetail_forward_34324062" target="_blank">澎湃 · 信通院词元监测报告</a></div>
+      <div>• <a href="https://www.bnext.com.tw/article/92798/anthropic-s1-revenue-net-loss" target="_blank">数位时代 · Anthropic S-1 拆解</a></div>
+      <div>• <a href="http://fxbaogao.com/detail/5706374" target="_blank">国海证券 · Token 经济账</a></div>
+      <div>• <a href="https://egs.stcn.com/news/detail/2340987.html" target="_blank">证券时报 · 智谱融资与 ARR</a></div>
+      <div>• <a href="https://ir.baidu.com/static-files/18cb73c4-a15b-4072-ba05-c2e3f49e68ac" target="_blank">百度 2026Q3 业绩公告</a></div>
+      <div>• <a href="https://www.cnfin.com/announ/detail/index.html?dannoun=hkdetail&id=841078072776" target="_blank">商汤 2026 中期业绩公告</a></div>
+    </div>
+    <div style="margin-top:16px;font-size:11.5px;color:#8a96a8">本页为公开资料整理与示意测算，不构成采购报价或投资建议。价格以各厂官方控制台实时页面为准。</div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
